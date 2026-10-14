@@ -77,3 +77,4 @@ export 'src/countries/vatican_city_alphabets.dart';
 export 'src/countries/uruguay_alphabets.dart';
 export 'src/countries/vanuatu_alphabets.dart';
 export 'src/countries/uzbekistan_alphabets.dart';
+export 'src/countries/liechtenstein_alphabets.dart';
