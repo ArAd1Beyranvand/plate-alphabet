@@ -1,19 +1,14 @@
 import 'package:flutter/widgets.dart';
 import 'package:plate_core/plate_core.dart';
 
-/// Ready-made digit alphabets shared across all licence plate packages.
-///
-/// Each stores ASCII `0-9` and differs only in how it renders — the pattern
-/// the core package's national-numeral support is built on (a key shows and
-/// reports its glyph, core folds it back to `'5'` on the way in). A country
-/// package should reference one of these rather than restating the ten glyphs,
-/// so digit fields render and behave consistently across the board.
+/// Digit alphabets shared by all plate packages. Each stores ASCII `0-9` and
+/// differs only in rendering, so country packages reference these instead of
+/// restating the ten glyphs.
 abstract final class PlateAlphabetDigits {
-  /// The English-numeral alphabet: ASCII `0-9`, rendered as itself.
+  /// ASCII `0-9`, rendered as itself.
   static const PlateAlphabet english = PlateAlphabet.latinDigits;
 
-  /// The Iranian-numeral alphabet: ASCII `0-9` rendered `۰..۹`.
-  /// Used by Iran and other Persian-script regions.
+  /// ASCII `0-9` rendered as Persian numerals `۰..۹`.
   static const PlateAlphabet iranian = PlateAlphabet(
     id: 'alphabet.fa.digits',
     characters: <String>['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
@@ -33,9 +28,8 @@ abstract final class PlateAlphabetDigits {
     },
   );
 
-  /// ASCII `0-9` rendered as Eastern Arabic numerals `٠..٩` — the figures
-  /// Yemen and Afghanistan print, distinct from the Persian variants above
-  /// (`٤` vs `۴`).
+  /// ASCII `0-9` rendered as Eastern Arabic numerals `٠..٩`, distinct from the
+  /// Persian variants above (`٤` vs `۴`).
   static const PlateAlphabet iranshahr = PlateAlphabet(
     id: 'alphabet.ar.iranianDigits',
     characters: <String>['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
@@ -56,13 +50,9 @@ abstract final class PlateAlphabetDigits {
   );
 }
 
-/// Ready-made letter alphabets shared across all licence plate packages.
-///
-/// Full character sets that country packages can subset to their needs.
+/// Full letter sets that country packages subset.
 abstract final class PlateAlphabetLetters {
-  /// All Persian/Farsi and Arabic-script letters used across plates.
-  /// Country packages subset this for their specific needs (e.g., Iran uses
-  /// 13 of these for private vehicle series letters).
+  /// Every Persian and Arabic-script letter used on plates.
   static const PlateAlphabet persianAll = PlateAlphabet(
     id: 'alphabet.fa.all',
     characters: <String>[
@@ -106,9 +96,8 @@ abstract final class PlateAlphabetLetters {
     placeholder: '؟',
   );
 
-  /// All Latin uppercase letters used across plates, including extended
-  /// characters (German umlauts Ä Ö Ü, and Lebanon's MP digraph).
-  /// Country packages subset this for their specific needs.
+  /// Every Latin uppercase letter used on plates, plus `Ä Ö Ü` and the `MP`
+  /// digraph.
   static const PlateAlphabet latinAll = PlateAlphabet(
     id: 'alphabet.latin.all',
     characters: <String>[
@@ -149,8 +138,8 @@ abstract final class PlateAlphabetLetters {
   );
 }
 
-/// A–Z typed straight from the keyboard, for plates whose letter slots take
-/// any Latin letter. [PlateAlphabetLetters.latinAll] is the picker variant.
+/// A–Z typed from the keyboard; [PlateAlphabetLetters.latinAll] is the picker
+/// variant.
 abstract final class PlateAlphabetLatin {
   static const PlateAlphabet typed = PlateAlphabet(
     id: 'alphabet.latin.typed',
@@ -163,8 +152,8 @@ abstract final class PlateAlphabetLatin {
   );
 }
 
-/// Belarus: the Latin letters that share a shape with a Cyrillic one, so a
-/// plate reads the same in either script, and the fixed-letter slots.
+/// Belarus: Latin letters that share a shape with a Cyrillic one, and the
+/// fixed-letter slots.
 abstract final class PlateAlphabetBelarus {
   static const PlateAlphabet letters = PlateAlphabet(
     id: 'by.letters',
@@ -186,8 +175,8 @@ abstract final class PlateAlphabetBelarus {
     isNumeric: false,
   );
 
-  /// The region digit after the dash: 1–7 for the regions and Minsk city,
-  /// 8 for the 2020s overflow series, 0 for the Ministry of Defence.
+  /// Region digit: 1–7 regions and Minsk, 8 overflow series, 0 Ministry of
+  /// Defence.
   static const PlateAlphabet region = PlateAlphabet(
     id: 'by.region',
     characters: <String>['0', '1', '2', '3', '4', '5', '6', '7', '8'],
@@ -220,11 +209,9 @@ abstract final class PlateAlphabetBelarus {
   );
 }
 
-/// North Korea: the two-syllable Hangul region abbreviation, one value per
-/// slot. The thirteen controlled regions listed on Wikipedia, then the seven
-/// South Korean provinces the state still issues codes for. 링김 appears on a
-/// 1990s government plate on the reference sheet but in no list, so it is kept
-/// as an observed historical code.
+/// North Korea: the two-syllable Hangul region code. The thirteen controlled
+/// regions, then the seven South Korean provinces still coded; 링김 is an
+/// observed 1990s code absent from any list.
 abstract final class PlateAlphabetKorea {
   static const PlateAlphabet northRegions = PlateAlphabet(
     id: 'kp.region',
@@ -242,8 +229,8 @@ abstract final class PlateAlphabetKorea {
 /// Namibia: the letters the town codes use, and the personalised plates'
 /// letters-and-digits set.
 abstract final class PlateAlphabetNamibia {
-  /// Every letter appearing in a town code on the article's list (`W`, `WB`,
-  /// `KM`, `SH`, …). Advisory: the code itself is checked by the validator.
+  /// Every letter in a town code (`W`, `WB`, `KM`, …). Advisory: the validator
+  /// checks the code.
   static const PlateAlphabet region = PlateAlphabet(
     id: 'na.region',
     characters: <String>[
