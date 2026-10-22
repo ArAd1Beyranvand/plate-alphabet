@@ -16,12 +16,9 @@ abstract final class PersianAlphabets {
   /// The thirteen letters a private plate's series can be. Every other letter
   /// is reserved to one non-private class; offering it here would let a user
   /// build a private plate that cannot legally exist.
-  static const PlateAlphabet privateLetters = PlateAlphabet(
+  static const PlateAlphabet privateLetters = PlateAlphabet.pattern(
     id: 'fa.privateLetters',
-    characters: [
-      'ب', 'ج', 'د', 'س', 'ص', 'ط', 'ق', 'ل', 'م', 'ن', 'و', 'ه', //
-      'ی',
-    ],
+    include: 'ب ج د س ص ط ق ل م ن و ه ی',
     input: AlphabetInput.chosen,
     isNumeric: false,
     direction: TextDirection.rtl,
@@ -31,13 +28,9 @@ abstract final class PersianAlphabets {
   /// Every series letter of the civil blank, for the spec whose livery follows
   /// its letter: [privateLetters], each class's fixed letter, `ژ` (printed
   /// `♿︎`, see [disabledSymbol]) and Latin `D`, `S`.
-  static const PlateAlphabet civilLetters = PlateAlphabet(
+  static const PlateAlphabet civilLetters = PlateAlphabet.pattern(
     id: 'fa.civilLetters',
-    characters: [
-      'ب', 'ج', 'د', 'س', 'ص', 'ط', 'ق', 'ل', 'م', 'ن', 'و', 'ه', //
-      'ی', 'ت', 'ع', 'ک', 'الف', 'گ', 'پ', 'ث', 'ش', 'ز', 'ف', 'ژ', //
-      'D', 'S',
-    ],
+    include: 'ب ج د س ص ط ق ل م ن و ه ی ت ع ک الف گ پ ث ش ز ف ژ D S',
     input: AlphabetInput.chosen,
     isNumeric: false,
     direction: TextDirection.rtl,

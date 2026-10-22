@@ -7,12 +7,9 @@ import 'package:plate_core/plate_core.dart';
 abstract final class TajikistanAlphabets {
   /// The closed set of letters a civilian number may carry. `H` and `P` are
   /// partners of Cyrillic `Н` and `Р` by shape, not sound.
-  static const PlateAlphabet letters = PlateAlphabet(
+  static const PlateAlphabet letters = PlateAlphabet.pattern(
     id: 'tj.letters',
-    characters: <String>[
-      'A', 'B', 'C', 'D', 'E', 'H', 'J', 'K', 'M', 'O', 'P', 'T', 'X', 'Y', //
-      'Z',
-    ],
+    include: 'A-E H J K M O P T X-Z',
     input: AlphabetInput.typed,
     isNumeric: false,
   );
@@ -20,9 +17,9 @@ abstract final class TajikistanAlphabets {
   /// Diplomatic class: `CD` corps, `CMD` head of mission, `D`, `T` and `S` for
   /// the ranks below. `CMD` is one choice rendered as three characters, hence
   /// chosen input and a wide slot.
-  static const PlateAlphabet diplomaticClass = PlateAlphabet(
+  static const PlateAlphabet diplomaticClass = PlateAlphabet.pattern(
     id: 'tj.diplomaticClass',
-    characters: <String>['CD', 'CMD', 'D', 'T', 'S'],
+    include: 'CD CMD D T S',
     input: AlphabetInput.chosen,
     isNumeric: false,
   );
