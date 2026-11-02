@@ -1,7 +1,7 @@
 name: plate_alphabet
 description: "Ready-made digit and letter alphabets for licence plate keypads — shared across countries, subset by each as needed."
 version: 0.1.2
-repository: https://github.com/ArAd1Beyranvand/plate-alphabet
+repository: https://github.com/ArAd1Beyranvand/plate-alphabet/tree/main/flutter
 resolution: workspace
 
 environment:
