@@ -1,3 +1,7 @@
+## 0.1.3
+
+- Version bump; 0.1.2 was already published.
+
 ## 0.1.2
 
 - Requires `plate_core: ^0.12.1`.
