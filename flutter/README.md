@@ -4,6 +4,10 @@ GO VEGAN 🌱
 
 ==================================
 
+From the mighty people of Iran to the world to view examples:
+
+https://platexample.ir
+
 # plate_alphabet
 
 The alphabets plates are typed from: digit sets, letter sets and per-country character tables, shared by every country package so none restates ten digits or twenty-six letters.
