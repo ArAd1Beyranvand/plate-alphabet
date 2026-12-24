@@ -16,11 +16,12 @@ abstract final class CroatiaAlphabets {
 
   static const PlateAlphabet digits = PlateAlphabet.latinDigits;
 
-  /// The letters region codes are made of.
+  /// The letters region codes are made of, and the H of the army's HV and
+  /// the export RH.
   static const PlateAlphabet regionLetters = PlateAlphabet.pattern(
     id: 'hr.region.letters',
     include: 'A-C Č D-S Š T-V Z Ž',
-    exclude: 'F H Q',
+    exclude: 'F Q',
   );
 
   static const PlateAlphabet letters = PlateAlphabet.pattern(
